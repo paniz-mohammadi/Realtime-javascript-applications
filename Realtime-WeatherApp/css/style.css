@@ -1,0 +1,192 @@
+/* ---- Reset & base ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease;
+  padding: 20px;
+}
+
+/* ---- Dynamic Backgrounds ---- */
+body.sunny {
+  background: linear-gradient(to bottom, #fceabb, #f8b500);
+}
+body.cloudy {
+  background: linear-gradient(to bottom, #bdc3c7, #2c3e50);
+}
+body.rainy {
+  background: linear-gradient(to bottom, #4e54c8, #8f94fb);
+}
+body.snow {
+  background: linear-gradient(to bottom, #e0eafc, #cfdef3);
+  color: #333;
+}
+body.snow .weather-icon {
+  filter: drop-shadow(0 0 5px rgba(0,0,0,0.5));
+}
+body.snow .app-wrap {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* ---- App Container ---- */
+.app-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 400px;
+  width: 95%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 20px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+/* ---- Header / Search ---- */
+header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 30px 10px;
+}
+header input {
+  width: 100%;
+  max-width: 280px;
+  padding: 12px 20px;
+  border-radius: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.2);
+  color: #000;
+  font-size: 18px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+header input:focus {
+  background: rgba(255, 255, 255, 0.4);
+  border-color: #555;
+}
+
+/* ---- Main Content ---- */
+main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Location */
+.location .city {
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.5);
+}
+.location .date {
+  font-size: 16px;
+  text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* Current Weather */
+.current {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-wrap {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.icon-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Weather icon */
+.weather-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+.weather-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Temperature */
+.current .temp {
+  font-size: 64px;
+  font-weight: 900;
+  margin: 10px 0;
+  text-shadow: 2px 6px 12px rgba(0, 0, 0, 0.5);
+}
+.current .temp span {
+  font-size: 32px;
+  font-weight: 500;
+}
+
+/* Weather Description */
+.current .weather {
+  font-size: 28px;
+  font-weight: 700;
+  font-style: italic;
+  margin-bottom: 10px;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* High / Low Temp */
+.current .high-low {
+  font-size: 22px;
+  font-weight: 500;
+  text-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Footer */
+footer {
+  margin-top: auto;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .weather-icon {
+    width: 50px;
+    height: 50px;
+  }
+}
+@media (max-width: 500px) {
+  .weather-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .current .temp {
+    font-size: 48px;
+  }
+  .current .temp span {
+    font-size: 24px;
+  }
+  .location .city {
+    font-size: 28px;
+  }
+}
